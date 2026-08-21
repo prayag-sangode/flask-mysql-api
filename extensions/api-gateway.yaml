@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: api-gateway-config
+data:
+  routes: |
+    - path: /hello
+      service: flask-mysql-api
+      port: 80
+    - path: /users
+      service: flask-mysql-api
+      port: 80

@@ -1,0 +1,27 @@
+server:
+  log_level: info
+
+metrics:
+  receivers:
+    - name: prometheus
+      type: prometheus
+      config:
+        scrape_interval: 15s
+        targets:
+          - flask-api:5000
+          - prometheus:9090
+  exporters:
+    - name: grafana
+      type: grafana
+      config:
+        endpoint: http://grafana:3000
+        auth:
+          username: admin
+          password: admin
+
+logs:
+  receivers:
+    - name: loki
+      type: loki
+      config:
+        endpoint: http://loki:3100/loki/api/v1/push
