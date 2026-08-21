@@ -1,0 +1,12 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: flask-mysql-api-monitor
+spec:
+  selector:
+    matchLabels:
+      app: flask-mysql-api
+  endpoints:
+  - port: 80
+    path: /metrics
+    interval: 15s
