@@ -33,7 +33,7 @@ flask-mysql-api/
 docker run --name mysql -e MYSQL_ROOT_PASSWORD=root -p 3306:3306 -d mysql:8
 docker exec -i mysql mysql -uroot -proot < flask-mysql-api/db_init.sql
 
-docker build -t flask-mysql-api ./flask-mysql-api
+docker build -t flask-mysql-api .
 docker run -p 5000:5000 --link mysql flask-mysql-api
 ```
 
